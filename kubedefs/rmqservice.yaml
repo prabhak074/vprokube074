@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: vpromq01 # service name has to match with the configuration in the application.properties file
+spec:
+  ports:
+    - port: 5672 # port the Service exposes  | Internal port of the service
+      targetPort: vprormq-port # port the container listens on         # the default type
+      protocol: TCP
+  selector:
+    app: vprormq # must match your pod labels
+  type: ClusterIP

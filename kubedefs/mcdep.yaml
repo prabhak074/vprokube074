@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: vpromc
+  labels:
+    app: vpromc
+spec: #from here down is the deployment spec
+  replicas: 1
+  selector:
+    matchLabels:
+      app: vpromc # must match the pod labels below
+  template: # from here down is the pod template
+    metadata:
+      labels:
+        app: vpromc
+    spec: #from here down is the container spec
+      containers:
+        - name: vpromc
+          image: memcached # replace with your image
+          ports:
+            - name: vpromc-port
+              containerPort: 11211
