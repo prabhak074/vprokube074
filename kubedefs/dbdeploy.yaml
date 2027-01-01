@@ -23,7 +23,7 @@ spec:
           ports:
             - name: vprodb-port
               # protocol: TCP
-              containerPort: 3036
+              containerPort: 3306
           env:
             - name: MYSQL_ROOT_PASSWORD
               valueFrom:
