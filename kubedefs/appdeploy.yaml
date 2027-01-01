@@ -22,34 +22,34 @@ spec: #from here down is the deployment spec
             - name: vproapp-port
               containerPort: 8080
       initContainers:
-        # - name: wait-for-rabbitmq
-        #   image: busybox
-        #   command: ['sh', '-c', 'until nc -z vpromq01 5672; do echo waiting for rabbitmq; sleep 2; done;']
-        # - name: wait-for-memcached
-        #   image: busybox
-        #   command: ['sh', '-c', 'until nc -z vprocache01 11211; do echo waiting for memcached; sleep 2; done;']
-        # - name: wait-for-mysql
-        #   image: busybox
-        #   command: ['sh', '-c', 'until nc -z vprodb01 3036; do echo waiting for mysql; sleep 2; done;']
+        - name: wait-for-rabbitmq
+          image: busybox
+          command: ['sh', '-c', 'until nc -z vpromq01 5672; do echo waiting for rabbitmq; sleep 2; done;']
+        - name: wait-for-memcached
+          image: busybox
+          command: ['sh', '-c', 'until nc -z vprocache01 11211; do echo waiting for memcached; sleep 2; done;']
+        - name: wait-for-mysql
+          image: busybox
+          command: ['sh', '-c', 'until nc -z vprodb01 3036; do echo waiting for mysql; sleep 2; done;']
 
-        - name: init-mydb
-          image: busybox
-          command:
-            [
-              '-c',
-              'until nslookup vprodb.$(cat /var/run/secrets/kubernetes.io/serviceaccount/namespace).svc.cluster.local; do echo waiting for mydb; sleep 2; done;',
-            ]
-        - name: init-memcache
-          image: busybox
-          command:
-            [
-              '-c',
-              'until nslookup vprocache01.$(cat /var/run/secrets/kubernetes.io/serviceaccount/namespace).svc.cluster.local; do echo waiting for memcached; sleep 2; done;',
-            ]
-        - name: init-rabbitmq
-          image: busybox
-          command:
-            [
-              '-c',
-              'until nslookup vpromq01.$(cat /var/run/secrets/kubernetes.io/serviceaccount/namespace).svc.cluster.local; do echo waiting for rabbitmq; sleep 2; done;',
-            ]
+        # - name: init-mydb
+        #   image: busybox
+        #   command:
+        #     [
+        #       '-c',
+        #       'until nslookup vprodb.$(cat /var/run/secrets/kubernetes.io/serviceaccount/namespace).svc.cluster.local; do echo waiting for mydb; sleep 2; done;',
+        #     ]
+        # - name: init-memcache
+        #   image: busybox
+        #   command:
+        #     [
+        #       '-c',
+        #       'until nslookup vprocache01.$(cat /var/run/secrets/kubernetes.io/serviceaccount/namespace).svc.cluster.local; do echo waiting for memcached; sleep 2; done;',
+        #     ]
+        # - name: init-rabbitmq
+        #   image: busybox
+        #   command:
+        #     [
+        #       '-c',
+        #       'until nslookup vpromq01.$(cat /var/run/secrets/kubernetes.io/serviceaccount/namespace).svc.cluster.local; do echo waiting for rabbitmq; sleep 2; done;',
+        #     ]
